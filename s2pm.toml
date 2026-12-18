@@ -1,0 +1,30 @@
+[service]
+id = "sebtitle"
+name = "Click To Add Sebtitle"
+description = "Seb's home-grown quiz program"
+
+[exec]
+command = ["${install_dir}/sebtitle"]
+
+[control]
+self-start = true
+auto-restart = true
+restart-attempts = 3
+restart-delay = 2
+
+[install]
+build_files = ["*"]
+build_command = "go build -o sebtitle"
+
+install_command = "echo 'Successfully installed'"
+uninstall_command = "echo 'Successfully uninstalled'"
+
+[[install.install_files]]
+file = "sebtitle"
+from = "build"
+update = true
+
+[[install.install_files]]
+file = "public"
+from = "source"
+update = true
